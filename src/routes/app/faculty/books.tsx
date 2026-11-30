@@ -1,0 +1,22 @@
+import { portalHead } from "@/lib/head";
+import { createFileRoute } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { PageHeader, Loading } from "@/components/portal/ui";
+import { PublicationTable } from "@/components/portal/PublicationTable";
+import { fetchPublications, pubKey, type PubFilter } from "@/lib/data";
+import { useMe } from "@/lib/me";
+
+export const Route = createFileRoute("/app/faculty/books")({
+  head: () => portalHead("Books & Chapters", "Books & Chapters for the Gujarat Technological University publication management portal."), component: Page });
+
+function Page() {
+  const me = useMe();
+  const f: PubFilter = { facultyId: me.id, types: ["book", "book_chapter"] };
+  const q = useQuery({ queryKey: pubKey(f), queryFn: () => fetchPublications(f) });
+  return (
+    <div>
+      <PageHeader title="Books & Chapters" description="Your books and book chapters." />
+      {q.data ? <PublicationTable rows={q.data} showFaculty={false} /> : <Loading />}
+    </div>
+  );
+}

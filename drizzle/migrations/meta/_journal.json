@@ -1,0 +1,34 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795770453901,
+      "tag": "0000_gtu_portal_core",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795770478334,
+      "tag": "0001_proof_storage_policies",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795770544486,
+      "tag": "0002_pub_faculty_fk",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796010966687,
+      "tag": "0003_harden_access_and_sample_records",
+      "breakpoints": true
+    }
+  ]
+}

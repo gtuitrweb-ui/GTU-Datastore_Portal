@@ -1,0 +1,1 @@
+alter table public.publications add constraint publications_faculty_id_fkey foreign key (faculty_id) references public.profiles(id) on delete cascade;
